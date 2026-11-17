@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply h-full bg-premium-black text-text-primary antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sharp px-4 py-2.5 text-sm font-semibold text-white bg-premium-accent transition-all duration-ui;
+    @apply hover:bg-premium-accent-hover hover:scale-[1.02] active:scale-[0.98];
+    @apply focus:outline-none focus:ring-2 focus:ring-premium-accent focus:ring-offset-2 focus:ring-offset-premium-black;
+    @apply disabled:opacity-50 disabled:pointer-events-none disabled:hover:scale-100;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sharp px-4 py-2.5 text-sm font-semibold border border-premium-graphite text-text-primary transition-all duration-ui;
+    @apply hover:border-premium-accent hover:text-premium-accent;
+    @apply focus:outline-none focus:ring-2 focus:ring-premium-accent focus:ring-offset-2 focus:ring-offset-premium-black;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sharp px-4 py-2.5 text-sm font-medium text-text-secondary transition-all duration-ui;
+    @apply hover:bg-premium-accent-muted hover:text-premium-accent;
+    @apply focus:outline-none focus:ring-2 focus:ring-premium-accent focus:ring-offset-2 focus:ring-offset-premium-black;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-sharp px-4 py-2.5 text-sm font-semibold text-white bg-error transition-all duration-ui;
+    @apply hover:brightness-110 active:scale-[0.98];
+    @apply focus:outline-none focus:ring-2 focus:ring-error focus:ring-offset-2 focus:ring-offset-premium-black;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .field {
+    @apply w-full rounded-sharp border border-premium-graphite bg-premium-slate px-3 py-2.5 text-sm text-text-primary placeholder:text-text-muted;
+    @apply focus:outline-none focus:border-premium-accent focus:ring-1 focus:ring-premium-accent;
+    color-scheme: dark;
+  }
+  .field-label {
+    @apply block text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted mb-1.5;
+  }
+  .panel {
+    @apply rounded-card border border-border-default bg-premium-charcoal;
+  }
+}
+
+.date-picker-dark {
+  color-scheme: dark;
+}
+
+.blocked-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(113, 113, 122, 0.18) 0,
+    rgba(113, 113, 122, 0.18) 6px,
+    rgba(30, 30, 36, 0.55) 6px,
+    rgba(30, 30, 36, 0.55) 12px
+  );
+}
