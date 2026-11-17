@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/lib/api";
-import { BanIcon, CalendarIcon, GearIcon, ListIcon, LogoutIcon, MenuIcon } from "./Icons";
+import { BanIcon, CalendarIcon, GearIcon, HistoryIcon, ListIcon, LogoutIcon, MenuIcon } from "./Icons";
 
 const NAV = [
   { href: "/", label: "Calendar", icon: CalendarIcon },
   { href: "/appointments", label: "Appointments", icon: ListIcon },
+  { href: "/history", label: "History", icon: HistoryIcon },
   { href: "/blocked", label: "Blocked time", icon: BanIcon },
   { href: "/settings", label: "Settings", icon: GearIcon },
 ] as const;

@@ -101,3 +101,20 @@ export function MailIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function HistoryIcon(props: IconProps) {
+  return (
+    <svg {...icon(props)}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg {...icon(props)}>
+      <path d="M12 4v11M8 11l4 4 4-4M5 19h14" />
+    </svg>
+  );
+}
