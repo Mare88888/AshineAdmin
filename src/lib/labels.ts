@@ -40,7 +40,7 @@ export function locationLabel(type: string, distance: string | null): string {
     return distance ? `Mobile · ${distance} km` : "Mobile";
   }
   if (type === "our-location") return "Studio";
-  return type || "—";
+  return type || "-";
 }
 
 export function categoryLabel(category: string): string {

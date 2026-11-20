@@ -77,7 +77,7 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
         <Field label="When" value={`${formatRange(appointment.startsAt, appointment.endsAt)} · ${formatDuration(duration)}`} />
         <Field label="Service" value={`${service} · ${categoryLabel(appointment.serviceCategory)}`} />
         <Field label="Where" value={locationLabel(appointment.locationType, appointment.distance)} />
-        <Field label="Car" value={appointment.carType || "—"} />
+        <Field label="Car" value={appointment.carType || "-"} />
         <Field label="Language" value={localeLabel(appointment.locale)} />
         <Field label="Code" value={appointment.serviceCode} />
       </dl>
@@ -165,7 +165,7 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
       <ConfirmDialog
         open={confirmCancel}
         title="Cancel this booking?"
-        body="The customer slot will be freed. This cannot be undone from admin — cancelled bookings stay cancelled."
+        body="The customer slot will be freed. This cannot be undone from admin - cancelled bookings stay cancelled."
         confirmLabel="Cancel booking"
         danger
         busy={busy === "CANCELLED"}

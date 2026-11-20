@@ -87,7 +87,7 @@ export default function HistoryPage() {
           <p className="field-label mb-1">Archive</p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">History</h1>
           <p className="mt-1 text-sm text-text-secondary">
-            Every booking request is stored here — name, contact, package, time, and whether it was done. Export a CSV for inspection.
+            Every booking request is stored here - name, contact, package, time, and whether it was done. Export a CSV for inspection.
           </p>
         </div>
         <button type="button" className="btn-primary" onClick={exportCsv} disabled={loading || filtered.length === 0}>
