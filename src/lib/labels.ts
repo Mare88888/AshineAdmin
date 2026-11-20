@@ -35,12 +35,43 @@ export function actionLabel(status: AppointmentStatus): string {
   }
 }
 
+export const STUDIO_ADDRESS = "Celestrina 19, 2229 Malečnik";
+
+const STUDIO_MAPS =
+  "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent("Celestrina 19, Malečnik, Slovenia");
+
 export function locationLabel(type: string, distance: string | null): string {
   if (type === "mobile") {
     return distance ? `Mobile · ${distance} km` : "Mobile";
   }
   if (type === "our-location") return "Studio";
   return type || "-";
+}
+
+export function placeFor(appointment: {
+  locationType: string;
+  distance: string | null;
+  message: string | null;
+}): { heading: string; detail: string; mapsUrl: string | null } {
+  if (appointment.locationType === "our-location") {
+    return { heading: "At the studio", detail: STUDIO_ADDRESS, mapsUrl: STUDIO_MAPS };
+  }
+  if (appointment.locationType === "mobile") {
+    const note = appointment.message?.trim() ?? "";
+    return {
+      heading: "We come to you",
+      detail: appointment.distance ? `${appointment.distance} km from Malečnik` : "Distance not set",
+      mapsUrl: note
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(note)}`
+        : null,
+    };
+  }
+  return { heading: appointment.locationType || "Location", detail: "", mapsUrl: null };
+}
+
+export function phoneHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
 
 export function categoryLabel(category: string): string {

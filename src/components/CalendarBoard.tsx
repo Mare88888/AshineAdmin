@@ -156,7 +156,7 @@ export function CalendarBoard() {
         <div>
           <p className="field-label mb-1">Schedule</p>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{heading}</h1>
-          <p className="mt-1 text-sm text-text-secondary">Europe/Ljubljana · click empty time to block it</p>
+          <p className="mt-1 text-sm text-text-secondary">Maribor · click empty time to block it</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-sharp border border-border-default">

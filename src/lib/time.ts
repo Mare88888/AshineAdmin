@@ -1,3 +1,4 @@
+/** Maribor local time. Slovenia's zone id is Europe/Ljubljana. */
 export const TIMEZONE = "Europe/Ljubljana";
 
 export const BUSINESS_OPEN_HOUR = 8;

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { CalendarBoard } from "@/components/CalendarBoard";
+import { TodayBoard } from "@/components/TodayBoard";
 
 export const metadata: Metadata = {
-  title: "Calendar",
+  title: "Today",
 };
 
-export default function CalendarPage() {
-  return <CalendarBoard />;
+export default function TodayPage() {
+  return <TodayBoard />;
 }

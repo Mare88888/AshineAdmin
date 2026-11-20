@@ -5,15 +5,18 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/lib/api";
-import { BanIcon, CalendarIcon, GearIcon, HistoryIcon, ListIcon, LogoutIcon, MenuIcon } from "./Icons";
+import { BanIcon, CalendarIcon, GearIcon, HistoryIcon, ListIcon, LogoutIcon, MenuIcon, TodayIcon } from "./Icons";
 
 const NAV = [
-  { href: "/", label: "Calendar", icon: CalendarIcon },
+  { href: "/", label: "Today", icon: TodayIcon },
+  { href: "/calendar", label: "Calendar", icon: CalendarIcon },
   { href: "/appointments", label: "Appointments", icon: ListIcon },
   { href: "/history", label: "History", icon: HistoryIcon },
   { href: "/blocked", label: "Blocked time", icon: BanIcon },
   { href: "/settings", label: "Settings", icon: GearIcon },
 ] as const;
+
+const PHONE_NAV = NAV.slice(0, 3);
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -99,7 +102,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         )}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">{children}</main>
+        <nav
+          className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-border-default bg-premium-charcoal px-2 pt-1 lg:hidden"
+          style={{ paddingBottom: "max(0.4rem, env(safe-area-inset-bottom))" }}
+          aria-label="Primary"
+        >
+          {PHONE_NAV.map((item) => {
+            const active = isActive(pathname, item.href);
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${
+                  active ? "text-premium-accent-light" : "text-text-muted"
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </div>
   );

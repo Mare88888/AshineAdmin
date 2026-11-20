@@ -5,8 +5,8 @@ import type { Appointment, ServiceOffering } from "./types";
 const HEADERS = [
   "ID",
   "Status",
-  "Starts (Europe/Ljubljana)",
-  "Ends (Europe/Ljubljana)",
+  "Starts (Maribor)",
+  "Ends (Maribor)",
   "Name",
   "Email",
   "Phone",

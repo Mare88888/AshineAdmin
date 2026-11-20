@@ -17,6 +17,15 @@ function icon(props: IconProps) {
   };
 }
 
+export function TodayIcon(props: IconProps) {
+  return (
+    <svg {...icon(props)}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l2.5 1.5" />
+    </svg>
+  );
+}
+
 export function CalendarIcon(props: IconProps) {
   return (
     <svg {...icon(props)}>

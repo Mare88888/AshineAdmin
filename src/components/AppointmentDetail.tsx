@@ -151,7 +151,7 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
             </button>
           </div>
           <p className="mt-2 text-xs text-text-muted">
-            End time is recalculated from the service duration plus travel buffer. Times are Europe/Ljubljana.
+            End time is recalculated from the service duration plus travel buffer. Times are Maribor local time.
           </p>
         </div>
       )}
