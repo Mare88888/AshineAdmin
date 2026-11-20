@@ -41,9 +41,13 @@ const STUDIO_MAPS =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Celestrina 19, Malečnik, Slovenia");
 
-export function locationLabel(type: string, distance: string | null): string {
+export function locationLabel(type: string, distance: string | null, streetAddress?: string | null): string {
   if (type === "mobile") {
-    return distance ? `Mobile · ${distance} km` : "Mobile";
+    const address = streetAddress?.trim() ?? "";
+    const km = distance ? `${distance} km` : "";
+    if (address && km) return `Mobile · ${address} · ${km}`;
+    if (address) return `Mobile · ${address}`;
+    return km ? `Mobile · ${km}` : "Mobile";
   }
   if (type === "our-location") return "Studio";
   return type || "-";
@@ -52,18 +56,19 @@ export function locationLabel(type: string, distance: string | null): string {
 export function placeFor(appointment: {
   locationType: string;
   distance: string | null;
-  message: string | null;
+  streetAddress: string | null;
 }): { heading: string; detail: string; mapsUrl: string | null } {
   if (appointment.locationType === "our-location") {
     return { heading: "At the studio", detail: STUDIO_ADDRESS, mapsUrl: STUDIO_MAPS };
   }
   if (appointment.locationType === "mobile") {
-    const note = appointment.message?.trim() ?? "";
+    const address = appointment.streetAddress?.trim() ?? "";
+    const km = appointment.distance ? `${appointment.distance} km from Malečnik` : "Distance not set";
     return {
       heading: "We come to you",
-      detail: appointment.distance ? `${appointment.distance} km from Malečnik` : "Distance not set",
-      mapsUrl: note
-        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(note)}`
+      detail: address ? `${address} · ${km}` : km,
+      mapsUrl: address
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
         : null,
     };
   }

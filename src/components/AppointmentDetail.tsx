@@ -76,7 +76,7 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
       <dl className="grid gap-4 sm:grid-cols-2">
         <Field label="When" value={`${formatRange(appointment.startsAt, appointment.endsAt)} · ${formatDuration(duration)}`} />
         <Field label="Service" value={`${service} · ${categoryLabel(appointment.serviceCategory)}`} />
-        <Field label="Where" value={locationLabel(appointment.locationType, appointment.distance)} />
+        <Field label="Where" value={locationLabel(appointment.locationType, appointment.distance, appointment.streetAddress)} />
         <Field label="Car" value={appointment.carType || "-"} />
         <Field label="Language" value={localeLabel(appointment.locale)} />
         <Field label="Code" value={appointment.serviceCode} />

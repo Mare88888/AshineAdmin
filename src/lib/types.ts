@@ -10,6 +10,7 @@ export type Appointment = {
   serviceCode: string;
   locationType: string;
   distance: string | null;
+  streetAddress: string | null;
   startsAt: string;
   endsAt: string;
   status: AppointmentStatus;

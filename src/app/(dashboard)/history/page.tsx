@@ -167,7 +167,7 @@ export default function HistoryPage() {
                     <div>{serviceName(row.serviceCode, services)}</div>
                     <div className="text-xs text-text-muted">{categoryLabel(row.serviceCategory)}</div>
                   </td>
-                  <td className="px-4 py-3 text-text-secondary">{locationLabel(row.locationType, row.distance)}</td>
+                  <td className="px-4 py-3 text-text-secondary">{locationLabel(row.locationType, row.distance, row.streetAddress)}</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={row.status} />
                   </td>
