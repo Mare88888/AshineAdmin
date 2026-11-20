@@ -178,3 +178,45 @@ export function nowClockParts(now = new Date()): { dateKey: string; minutes: num
     minutes: Number(map.hour) * 60 + Number(map.minute),
   };
 }
+
+export type DayCoverage = "open" | "closed" | "blocked" | "full";
+
+type CoverageRange = { startsAt: string; endsAt: string };
+
+/** Whether business hours 08:00–18:00 are fully covered by appointments and/or blocks. */
+export function dayCoverage(
+  dateKey: string,
+  appointments: CoverageRange[],
+  blocked: CoverageRange[]
+): DayCoverage {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  if (new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0) return "closed";
+
+  const dayStart = zonedLocalToUtc(dateKey, clockFromMinutes(BUSINESS_OPEN_HOUR * 60)).getTime();
+  const dayEnd = zonedLocalToUtc(dateKey, clockFromMinutes(BUSINESS_CLOSE_HOUR * 60)).getTime();
+  const step = 15 * 60_000;
+  const slots = Math.round((dayEnd - dayStart) / step);
+  const covered = new Array<boolean>(slots).fill(false);
+  let blockCovered = 0;
+  let apptCovered = 0;
+
+  function mark(startIso: string, endIso: string, kind: "block" | "appt") {
+    const start = Math.max(new Date(startIso).getTime(), dayStart);
+    const end = Math.min(new Date(endIso).getTime(), dayEnd);
+    if (end <= start) return;
+    for (let t = start; t < end; t += step) {
+      const index = Math.floor((t - dayStart) / step);
+      if (index < 0 || index >= slots || covered[index]) continue;
+      covered[index] = true;
+      if (kind === "block") blockCovered += 1;
+      else apptCovered += 1;
+    }
+  }
+
+  for (const row of blocked) mark(row.startsAt, row.endsAt, "block");
+  for (const row of appointments) mark(row.startsAt, row.endsAt, "appt");
+
+  if (!covered.every(Boolean)) return "open";
+  if (blockCovered >= apptCovered) return "blocked";
+  return "full";
+}

@@ -17,6 +17,8 @@ import {
   todayKey,
   weekKeys,
   zonedLocalToUtc,
+  dayCoverage,
+  type DayCoverage,
 } from "@/lib/time";
 import { ApiError, type Appointment, type BlockedSlot, type ServiceOffering } from "@/lib/types";
 import { AppointmentDetail } from "./AppointmentDetail";
@@ -109,6 +111,22 @@ export function CalendarBoard() {
 
   const pendingCount = appointments.filter((item) => item.status === "PENDING").length;
 
+  const dayStates = useMemo(() => {
+    const activeAppointments = appointments.filter((item) => item.status !== "CANCELLED");
+    const map = new Map<string, DayCoverage>();
+    for (const dateKey of days) {
+      map.set(
+        dateKey,
+        dayCoverage(
+          dateKey,
+          activeAppointments.map((item) => ({ startsAt: item.startsAt, endsAt: item.endsAt })),
+          blocked.map((item) => ({ startsAt: item.startsAt, endsAt: item.endsAt }))
+        )
+      );
+    }
+    return map;
+  }, [days, appointments, blocked]);
+
   function shift(daysDelta: number) {
     setAnchor((current) => addDays(current, daysDelta));
   }
@@ -200,14 +218,35 @@ export function CalendarBoard() {
               {days.map((dateKey) => {
                 const headingParts = formatDayHeading(dateKey);
                 const isToday = dateKey === now.dateKey;
-                const isSunday = new Date(`${dateKey}T12:00:00Z`).getUTCDay() === 0;
+                const state = dayStates.get(dateKey) ?? "open";
+                const stateLabel =
+                  state === "closed"
+                    ? "Closed"
+                    : state === "blocked"
+                      ? "Blocked"
+                      : state === "full"
+                        ? "Full"
+                        : null;
+                const stateClass =
+                  state === "blocked"
+                    ? "bg-premium-graphite/50 text-text-muted"
+                    : state === "full"
+                      ? "bg-warning/15 text-warning"
+                      : state === "closed"
+                        ? "opacity-60"
+                        : "";
                 return (
                   <div
                     key={dateKey}
-                    className={`border-r border-border-default px-2 py-3 text-center last:border-r-0 ${isToday ? "bg-premium-accent-muted/40" : ""} ${isSunday ? "opacity-70" : ""}`}
+                    className={`border-r border-border-default px-2 py-3 text-center last:border-r-0 ${isToday ? "bg-premium-accent-muted/40" : ""} ${stateClass}`}
                   >
                     <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted">{headingParts.weekday}</div>
                     <div className={`mt-1 text-lg font-semibold ${isToday ? "text-premium-accent-light" : ""}`}>{headingParts.day}</div>
+                    {stateLabel && (
+                      <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-text-muted">
+                        {stateLabel}
+                      </div>
+                    )}
                   </div>
                 );
               })}
