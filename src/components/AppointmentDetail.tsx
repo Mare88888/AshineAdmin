@@ -42,7 +42,14 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
     }
   }
 
+  const earliestStart = toDateTimeLocalValue(new Date().toISOString());
+  const startIsPast = startsLocal < earliestStart;
+
   async function reschedule() {
+    if (startsLocal < toDateTimeLocalValue(new Date().toISOString())) {
+      toast.error("Choose a start time that has not already passed.");
+      return;
+    }
     setBusy("reschedule");
     try {
       const next = await api.appointments.reschedule(appointment.id, fromDateTimeLocalValue(startsLocal));
@@ -140,16 +147,19 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
             <input
               type="datetime-local"
               step={1800}
+              min={earliestStart}
               className="field date-picker-dark"
               value={startsLocal}
               onChange={(event) => setStartsLocal(event.target.value)}
             />
-            <button type="button" className="btn-secondary shrink-0" disabled={busy !== null} onClick={reschedule}>
+            <button type="button" className="btn-secondary shrink-0" disabled={busy !== null || startIsPast} onClick={reschedule}>
               {busy === "reschedule" ? "Moving…" : "Move booking"}
             </button>
           </div>
           <p className="mt-2 text-xs text-text-muted">
-            End time is recalculated from the service duration plus travel buffer. Times are Maribor local time.
+            {startIsPast
+              ? "Choose a start time that has not already passed."
+              : "End time is recalculated from the service duration plus travel buffer. Times are Maribor local time."}
           </p>
         </div>
       )}
