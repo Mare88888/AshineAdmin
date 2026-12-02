@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/api";
-import { actionLabel, canReschedule, categoryLabel, localeLabel, locationLabel, serviceName, statusActions } from "@/lib/labels";
+import { actionLabel, canReschedule, categoryLabel, locationLabel, serviceName, statusActions } from "@/lib/labels";
 import { formatDuration, formatRange, fromDateTimeLocalValue, minutesBetween, toDateTimeLocalValue } from "@/lib/time";
 import { ApiError, type Appointment, type AppointmentStatus, type ServiceOffering } from "@/lib/types";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -77,8 +77,6 @@ export function AppointmentDetail({ appointment, services, onChange, compact }: 
         <Field label="When" value={`${formatRange(appointment.startsAt, appointment.endsAt)} · ${formatDuration(duration)}`} />
         <Field label="Service" value={`${service} · ${categoryLabel(appointment.serviceCategory)}`} />
         <Field label="Where" value={locationLabel(appointment.locationType, appointment.distance, appointment.streetAddress)} />
-        <Field label="Car" value={appointment.carType || "-"} />
-        <Field label="Language" value={localeLabel(appointment.locale)} />
         <Field label="Code" value={appointment.serviceCode} />
       </dl>
 

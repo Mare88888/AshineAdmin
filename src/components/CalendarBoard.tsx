@@ -257,11 +257,19 @@ export function CalendarBoard() {
               style={{ gridTemplateColumns: `4.5rem repeat(${days.length}, minmax(0, 1fr))`, height: GRID_HEIGHT }}
             >
               <div className="relative border-r border-border-default">
-                {HOURS.map((hour) => (
-                  <div key={hour} className="absolute right-2 -translate-y-1 text-[11px] text-text-muted" style={{ top: (hour - CALENDAR_START_HOUR) * HOUR_PX }}>
-                    {clockFromMinutes(hour * 60)}
-                  </div>
-                ))}
+                {HOURS.map((hour) => {
+                  const top = (hour - CALENDAR_START_HOUR) * HOUR_PX;
+                  return (
+                    <div key={hour}>
+                      <div className="absolute right-2 -translate-y-1 text-[11px] text-text-muted" style={{ top }}>
+                        {clockFromMinutes(hour * 60)}
+                      </div>
+                      <div className="absolute right-2 -translate-y-1 text-[10px] text-text-disabled" style={{ top: top + HOUR_PX / 2 }}>
+                        {clockFromMinutes(hour * 60 + 30)}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
               {days.map((dateKey) => (
                 <div
@@ -271,13 +279,21 @@ export function CalendarBoard() {
                   onClick={(event) => handleGridClick(event, dateKey)}
                   role="presentation"
                 >
-                  {HOURS.map((hour) => (
-                    <div
-                      key={hour}
-                      className="absolute inset-x-0 border-t border-border-default/80"
-                      style={{ top: (hour - CALENDAR_START_HOUR) * HOUR_PX }}
-                    />
-                  ))}
+                  {HOURS.map((hour) => {
+                    const top = (hour - CALENDAR_START_HOUR) * HOUR_PX;
+                    return (
+                      <div key={hour}>
+                        <div
+                          className="absolute inset-x-0 border-t border-border-default/80"
+                          style={{ top }}
+                        />
+                        <div
+                          className="absolute inset-x-0 border-t border-dashed border-border-default/50"
+                          style={{ top: top + HOUR_PX / 2 }}
+                        />
+                      </div>
+                    );
+                  })}
                   {blocked.map((slot) => {
                     const box = layoutOnDay(slot.startsAt, slot.endsAt, dateKey);
                     if (!box) return null;
