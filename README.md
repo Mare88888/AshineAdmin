@@ -24,7 +24,7 @@ Live admin: [ashine-admin.vercel.app](https://ashine-admin.vercel.app)
 
 ![Appointment detail with confirm, done, and cancel](docs/screenshots/appointment.png)
 
-**History.** Pending, confirmed, done, and cancelled, with a CSV export.
+**History.** Pending, confirmed, done, and cancelled. **Export CSV** downloads the rows on screen: name, email, phone, package, status, times, place, street address, and message. The API deletes a booking 24 months after it starts, or 24 months after it was cancelled if that happened before the start. Export is the copy to keep.
 
 ![History of two bookings](docs/screenshots/history.png)
 
@@ -42,7 +42,19 @@ There is no admin password in an environment variable.
 
 - While the database has no admin, the login page creates the first account.
 - After that, **Settings** creates a link. The link works once, expires after 7 days, and the new person chooses their own email and password.
-- Later visits are a normal email and password sign-in.
+- Later visits are a normal email and password sign-in. The session lasts 8 hours.
+
+## How it connects
+
+| App | Host |
+| --- | --- |
+| Public site | [ashine.si](https://ashine.si) |
+| Booking API | [api.ashine.si](https://api.ashine.si) |
+| This admin | [ashine-admin.vercel.app](https://ashine-admin.vercel.app) |
+
+A booking made on the public site is stored by the API and appears here on refresh. Confirm, cancel, done, and reschedule update that same row. History is the full list, not a second copy.
+
+On Vercel, set `BOOKING_API_URL` to `https://api.ashine.si`. No `/api` on the end.
 
 ## Run locally
 
