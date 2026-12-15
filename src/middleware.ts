@@ -6,12 +6,13 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(COOKIE_NAME)?.value;
   const isLogin = pathname === "/login";
+  const isInvite = pathname.startsWith("/invite/");
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.next();
   }
 
-  if (!token && !isLogin) {
+  if (!token && !isLogin && !isInvite) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("from", pathname);

@@ -97,6 +97,10 @@ export const api = {
         body: JSON.stringify({ bufferMinutes }),
       }),
   },
+  invites: {
+    create: () =>
+      request<{ token: string; expiresAt: string }>("/admin/invites", { method: "POST" }),
+  },
 };
 
 export async function login(email: string, password: string): Promise<void> {
@@ -113,4 +117,39 @@ export async function login(email: string, password: string): Promise<void> {
 
 export async function logout(): Promise<void> {
   await fetch("/api/auth/logout", { method: "POST" });
+}
+
+async function readError(response: Response, fallback: string): Promise<never> {
+  const data = (await response.json().catch(() => ({}))) as { message?: string; code?: string };
+  throw new ApiError(data.code || "ERROR", data.message || fallback, response.status);
+}
+
+export async function registerOwner(email: string, password: string): Promise<void> {
+  const response = await fetch("/api/auth/setup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!response.ok) {
+    await readError(response, "Could not create the admin account");
+  }
+}
+
+export async function fetchInvite(token: string): Promise<{ expiresAt: string }> {
+  const response = await fetch(`/api/auth/invites/${encodeURIComponent(token)}`, { cache: "no-store" });
+  if (!response.ok) {
+    await readError(response, "This invite link is not valid");
+  }
+  return response.json() as Promise<{ expiresAt: string }>;
+}
+
+export async function acceptInvite(token: string, email: string, password: string): Promise<void> {
+  const response = await fetch(`/api/auth/invites/${encodeURIComponent(token)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+  if (!response.ok) {
+    await readError(response, "Could not create the admin account");
+  }
 }

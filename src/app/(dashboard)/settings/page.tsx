@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { AdminInviteCard } from "@/components/AdminInviteCard";
 import { useToast } from "@/components/Toast";
 import { api } from "@/lib/api";
 import { formatDuration } from "@/lib/time";
@@ -81,6 +82,8 @@ export default function SettingsPage() {
           Durations and buffer apply to new bookings and availability. Existing appointment end times stay as stored.
         </p>
       </div>
+
+      <AdminInviteCard />
 
       <form onSubmit={saveBuffer} className="panel p-5">
         <h2 className="text-lg font-semibold">Travel / cleanup buffer</h2>
