@@ -4,6 +4,8 @@ Owner dashboard for [ashine.si](https://ashine.si). The public site takes the bo
 
 It has no database of its own. Every screen reads and writes the booking API. The browser never holds the login token. Sign-in sets an httpOnly cookie, and the Next.js server proxies `/api/backend/*` to the API.
 
+Live admin: [ashine-admin.vercel.app](https://ashine-admin.vercel.app)
+
 ## Screens
 
 **Today.** Built for a phone. The next job, where it is, and one tap to confirm. A clear day says so.
